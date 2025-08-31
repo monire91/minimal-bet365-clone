@@ -1,5 +1,7 @@
-// src/components/Tabs.tsx
 "use client";
+
+import { useAppDispatch } from "@/redux/hooks";
+import { setActiveTab } from "@/redux/slices/matchesSlice";
 
 export type TabItem = {
   id: "favorites" | "football" | "tennis" | "basketball";
@@ -10,20 +12,17 @@ export type TabItem = {
 type TabsProps = {
   items: TabItem[];
   activeId: TabItem["id"];
-  onTabChange: (id: TabItem["id"]) => void;
 };
 
-export function Tabs<T extends string = string>({
-  items,
-  activeId,
-  onTabChange,
-}: TabsProps) {
+export function Tabs({ items, activeId }: TabsProps) {
+  const dispatch = useAppDispatch();
+
   return (
     <div className="flex justify-around border-b border-border bg-card p-2">
       {items.map((tab) => (
         <button
           key={tab.id}
-          onClick={() => onTabChange(tab.id)}
+          onClick={() => dispatch(setActiveTab(tab.id))} // Dispatch directly
           className={`flex flex-col items-center px-3 py-2 text-sm transition-colors
             ${
               activeId === tab.id

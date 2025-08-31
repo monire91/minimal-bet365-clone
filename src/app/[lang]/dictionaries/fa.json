@@ -1,27 +1,27 @@
 {
   "home": {
-    "welcome": "Welcome to Bet365 Clone",
-    "matches": "Matches"
+    "welcome": "خوش آمدید به کلون Bet365",
+    "matches": "مسابقات"
   },
   "ui": {
-    "toggle": "Toggle",
-    "toggle_to_dark": "🌙 Dark",
-    "toggle_to_light": "☀️ Light"
+    "toggle": "تغییر",
+    "toggle_to_dark": "🌙 تیره",
+    "toggle_to_light": "☀️ روشن"
   },
   "nav": {
-    "sports": "Sports",
-    "live": "Live",
-    "casino": "Casino"
+    "sports": "ورزش‌ها",
+    "live": "زنده",
+    "casino": "کازینو"
   },
   "sidebar": {
-    "favorites": "Favorites",
-    "football": "Football",
-    "tennis": "Tennis",
-    "basketball": "Basketball"
+    "favorites": "مورد علاقه‌ها",
+    "football": "فوتبال",
+    "tennis": "تنیس",
+    "basketball": "بسکتبال"
   },
   "footer": {
-    "about": "About",
-    "contact": "Contact",
-    "terms": "Terms"
+    "about": "درباره ما",
+    "contact": "تماس با ما",
+    "terms": "شرایط و قوانین"
   }
 }

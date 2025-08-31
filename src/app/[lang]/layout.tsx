@@ -12,12 +12,11 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: {
     default: "Bet365 Clone",
-    template: "%s | Bet365 Clone"
+    template: "%s | Bet365 Clone",
   },
   description: "Simplified sports betting clone with Next.js and Redux",
   keywords: ["bet365", "sports", "next.js", "redux"],
 };
-
 
 export async function generateStaticParams() {
   return [{ lang: "en" }, { lang: "fa" }];
