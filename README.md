@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Features
 
-## Getting Started
+Header: Logo, navigation (Sports, Live, Casino), language switcher (EN/FA), and theme toggle.
+Main Section: Dynamic match cards showing team names, start time, betting odds, and favorites toggle.
+Sidebar: Responsive category navigation (Favorites, Football, Tennis, Basketball) synced with tabs.
+Footer: Links for About, Contact, and Terms.
+Multi-language Support: i18n with English and Persian translations, dynamic routing (/[lang]).
+State Management: Redux Toolkit for managing matches, favorites, and active tab.
+Responsive Design: Optimized for mobile and desktop with Tailwind CSS.
+Dark Mode: Theme switching via next-themes.
+SEO: Configured with metadata (title, description, keywords).
+Code Quality: ESLint and Prettier ensure clean code; npm run lint passes without errors.
 
-First, run the development server:
+Architecture
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Components:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+MatchCard: Reusable component for match details with favorite toggle.
+Tabs/Tab: Reusable components for tabbed navigation and match display.
+Header, Sidebar, Footer: Layout components for structure and navigation.
+ThemeToggle: Manages light/dark mode switching.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Redux:
 
-## Learn More
+matchesSlice: Manages mock match data, favorites, and active tab state.
+selectors: Memoized selectors with reselect for efficient filtering (favorites, categories).
+StoreProvider: Wraps app with Redux store for state persistence.
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+i18n: @formatjs/intl-localematcher and negotiator for language detection, with en.json and fa.json dictionaries.
+Middleware: Redirects to appropriate language route (/en or /fa) based on user’s Accept-Language header.
+Styling: Tailwind CSS with custom variables for light/dark themes, typography, and spacing.
+Type Safety: TypeScript with strict mode for robust typing (Dict, Match, etc.).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Setup
 
-## Deploy on Vercel
+Clone: git clone <repository-url>
+Install: npm install
+Run: npm run dev
+Open: http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+npm run dev: Start dev server.
+npm run build: Build production.
+npm run start: Run production.
+npm run lint: Run ESLint.
+npm run format: Format with Prettier.
+
+Notes
+
+Focuses on clean code and modularity, not exact Bet365 design replication.
+Mock match data stored in Redux.
+Supports LTR (English) and RTL (Persian) layouts.
