@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import StoreProvider from "@/redux/StoreProvider";
 
 export const metadata: Metadata = {
   title: "Bet 365 clone",
@@ -20,7 +21,7 @@ export default function RootLayout({
           defaultTheme="light"
           enableSystem
         >
-          {children}
+             <StoreProvider>{children}</StoreProvider>
         </ThemeProvider>
       </body>
     </html>
