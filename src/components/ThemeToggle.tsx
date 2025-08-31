@@ -3,11 +3,16 @@
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
-export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+type ThemeToggleProps = {
+  labelDark: string;
+  labelLight: string;
+  labelToggle: string;
+};
+
+export function ThemeToggle({ labelDark, labelLight, labelToggle }: ThemeToggleProps) {
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
-  // Ensures this only renders on client
   useEffect(() => setMounted(true), []);
 
   if (!mounted) {
@@ -18,12 +23,15 @@ export function ThemeToggle() {
     );
   }
 
+  const isLight = resolvedTheme === "light";
+
   return (
     <button
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+      onClick={() => setTheme(isLight ? "dark" : "light")}
       className="px-4 py-2 rounded bg-primary text-white"
+      aria-label={isLight ? `${labelToggle} ${labelDark}` : `${labelToggle} ${labelLight}`}
     >
-      Toggle {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+      {labelToggle} {isLight ? labelDark : labelLight}
     </button>
   );
 }

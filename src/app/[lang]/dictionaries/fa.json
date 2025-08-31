@@ -1,0 +1,11 @@
+{
+  "home": {
+    "welcome": "به نسخه ساده Bet365 خوش آمدید",
+    "matches": "مسابقات"
+  },
+  "ui": {
+    "toggle": "تغییر",
+    "toggle_to_dark": "🌙 تیره",
+    "toggle_to_light": "☀️ روشن"
+  }
+}

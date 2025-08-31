@@ -1,0 +1,11 @@
+{
+  "home": {
+    "welcome": "Welcome to Bet365 Clone",
+    "matches": "Matches"
+  },
+  "ui": {
+    "toggle": "Toggle",
+    "toggle_to_dark": "🌙 Dark",
+    "toggle_to_light": "☀️ Light"
+  }
+}

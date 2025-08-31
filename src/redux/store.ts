@@ -7,7 +7,7 @@ export const makeStore = () =>
   configureStore({
     reducer: {
       matches: matchesReducer,
-    //   ui: uiReducer,
+      //   ui: uiReducer,
     },
     devTools: process.env.NODE_ENV !== "production",
   });
