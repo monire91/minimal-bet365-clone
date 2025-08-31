@@ -1,13 +1,11 @@
 // src/redux/store.ts
 import { configureStore } from "@reduxjs/toolkit";
 import matchesReducer from "./slices/matchesSlice";
-// import uiReducer from "./slices/uiSlice";
 
 export const makeStore = () =>
   configureStore({
     reducer: {
       matches: matchesReducer,
-      //   ui: uiReducer,
     },
     devTools: process.env.NODE_ENV !== "production",
   });

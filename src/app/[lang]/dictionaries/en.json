@@ -7,5 +7,21 @@
     "toggle": "Toggle",
     "toggle_to_dark": "🌙 Dark",
     "toggle_to_light": "☀️ Light"
+  },
+  "nav": {
+    "sports": "Sports",
+    "live": "Live",
+    "casino": "Casino"
+  },
+  "sidebar": {
+    "favorites": "Favorites",
+    "football": "Football",
+    "tennis": "Tennis",
+    "basketball": "Basketball"
+  },
+  "footer": {
+    "about": "About",
+    "contact": "Contact",
+    "terms": "Terms"
   }
 }

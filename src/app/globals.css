@@ -2,32 +2,88 @@
 
 /* Base light & dark variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --primary: #2563eb; /* blue-600 */
-  --secondary: #9333ea; /* purple-600 */
+  --background: #ffffff; /* Clean white */
+  --foreground: #333333; /* Dark text */
+  --card: #ffffff; /* Card surface */
+  --card-foreground: #333333;
+  --muted: #f5f5f5; /* Subtle bg */
+  --muted-foreground: #6b7280; /* Gray-500 */
+  --primary: #007a4d; /* Bet365 dark green */
+  --primary-foreground: #ffffff;
+  --accent: #ffd700; /* Gold yellow */
+  --accent-foreground: #333333;
+  --border: #e0e0e0; /* Subtle borders */
+  --ring: #00c880; /* Focus ring (matches dark primary) */
+  --hover: rgba(0, 122, 77, 0.1); /* Primary hover */
 }
 
 [data-theme="dark"] {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --primary: #3b82f6; /* lighter blue */
-  --secondary: #a855f7;
+  --background: #121212; /* Deep black */
+  --foreground: #e0e0e0; /* Light text */
+  --card: #1e1e1e; /* Dark card */
+  --card-foreground: #e0e0e0;
+  --muted: #2d2d2d; /* Dark gray */
+  --muted-foreground: #9ca3af; /* Gray-400 */
+  --primary: #00c880; /* Lighter green */
+  --primary-foreground: #ffffff;
+  --accent: #ffec4d; /* Softer yellow for dark mode */
+  --accent-foreground: #1f2937; /* Gray-800 */
+  --border: #333333; /* Darker borders */
+  --ring: #00c880;
+  --hover: rgba(0, 200, 128, 0.2);
 }
 
 /* Tailwind theme tokens */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-hover: var(--hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --radius-lg: 0.75rem;
+}
+
+/* Base styles */
+html,
+body {
+  height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+  font-family: var(
+    --font-sans,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial
+  );
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles for accessibility */
+:where(a, button, [role="button"], input, select, textarea):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* Smooth transitions */
+* {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease, transform 0.2s ease;
 }
